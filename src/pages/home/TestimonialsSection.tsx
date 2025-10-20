@@ -90,8 +90,8 @@ const stats = t('testimonialsSection.stats',{returnObjects:true}) as StatsType[]
   };
 
   return (
-    <section className="py-20 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-20 px-4 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
+      <div className="container mx-auto md:px-4">
         {/* Section Header */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center mb-6">

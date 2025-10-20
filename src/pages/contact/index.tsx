@@ -25,6 +25,8 @@ import { useToast } from "../../context/toast-context";
 import { Send } from "iconsax-react";
 import Button from "@/components/actions/button";
 import { useTranslation } from "react-i18next";
+import { useMutation } from "@apollo/client/react";
+import { CREATE_CONTACT } from "@/graphql/mutation";
 
 interface ContactFormData {
   firstName: string;
@@ -38,9 +40,9 @@ interface ContactFormData {
   urgency: string;
 }
 
-interface ContactFormItem{
-  label:string,
-  placeholder:string
+interface ContactFormItem {
+  label: string;
+  placeholder: string;
 }
 interface ContactForm {
   firstName: ContactFormItem;
@@ -68,8 +70,11 @@ const ContactPage: React.FC = () => {
     urgency: "",
   });
 
-  const {t}= useTranslation()
-  const contactInput = t('contact.formSection.input',{returnObjects:true}) as ContactForm
+  const { t } = useTranslation();
+  const [createContactMutation] = useMutation(CREATE_CONTACT);
+  const contactInput = t("contact.formSection.input", {
+    returnObjects: true,
+  }) as ContactForm;
   const serviceOptions = [
     { value: "nettoie-pro", label: "Nettoie-Pro - Nettoyage professionnel" },
     { value: "sante-pro", label: "Santé-Pro - Hygiène centres de santé" },
@@ -82,17 +87,16 @@ const ContactPage: React.FC = () => {
     { value: "partenariat", label: "Partenariat B2B/B2C" },
     { value: "autre", label: "Autre demande" },
   ];
-
   const urgencyOptions = [
-    { value: "normal", label: "Normal (sous 48h)" },
-    { value: "urgent", label: "Urgent (sous 24h)" },
-    { value: "tres-urgent", label: "Très urgent (même jour)" },
+    { value: "LOW", label: "Normal (sous 48h)" },
+    { value: "MEDIUM", label: "Urgent (sous 24h)" },
+    { value: "HIGH", label: "Très urgent (même jour)" },
   ];
 
   const contactInfo = [
     {
       icon: <MapPin size={24} />,
-      title: t('cover.address'),
+      title: t("cover.address"),
       info: "Djidjolé, derrière le CMS",
       subInfo: "Lomé-Togo",
       color: "#14A800",
@@ -115,7 +119,7 @@ const ContactPage: React.FC = () => {
     },
     {
       icon: <Clock size={24} />,
-      title: t('cover.Schedules'),
+      title: t("cover.Schedules"),
       info: "Lun - Sam: 7h00 - 18h00",
       subInfo: "Urgences: 24h/24",
       color: "#7C3AED",
@@ -168,7 +172,19 @@ const ContactPage: React.FC = () => {
 
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      await createContactMutation({
+        variables: {
+          email: formData.email,
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          phone: formData.phone,
+          company: formData.company,
+          relatedService: formData.service,
+          subject: formData.subject,
+          message: formData.message,
+          urgency: formData.urgency.toUpperCase(),
+        },
+      });
 
       success(
         "Message envoyé avec succès !",
@@ -221,17 +237,17 @@ const ContactPage: React.FC = () => {
             alt="Contact Africa Clean"
             className="w-full h-full object-cover"
             onError={(e) => {
-              e.currentTarget.style.display = 'none';
+              e.currentTarget.style.display = "none";
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-br from-[#14A800]/55 to-[#128700]/45"></div>
         </div>
         <div className="relative max-w-6xl mx-auto px-6 text-center">
           <h1 className="text-4xl md:text-6xl font-bold mb-6">
-           {t('contact.title')}
+            {t("contact.title")}
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
-           {t('contact.description')}
+            {t("contact.description")}
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
@@ -239,7 +255,7 @@ const ContactPage: React.FC = () => {
               className="bg-white text-[#14A800] px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2"
             >
               <Phone size={20} />
-              <span>{t('cover.callNow')}</span>
+              <span>{t("cover.callNow")}</span>
             </a>
             <a
               href="https://wa.me/22890453153"
@@ -267,7 +283,7 @@ const ContactPage: React.FC = () => {
 
       {/* Main Contact Section */}
       <section className="py-16">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-3 gap-12">
             {/* Contact Form */}
             <div className="lg:col-span-2">
@@ -372,7 +388,7 @@ const ContactPage: React.FC = () => {
                   {/* Message */}
                   <Textarea
                     label={contactInput.message.label}
-                    placeholder={contactInput.message.placeholder+"..."}
+                    placeholder={contactInput.message.placeholder + "..."}
                     rows={6}
                     value={formData.message}
                     onChange={(e) =>
@@ -394,19 +410,19 @@ const ContactPage: React.FC = () => {
                     {isSubmitting ? (
                       <>
                         <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                        <span>{t('cover.SendingInProgress')}</span>
+                        <span>{t("cover.SendingInProgress")}</span>
                       </>
                     ) : (
                       <>
                         <Send color="white" size={20} />
-                        <span>{t('cover.sendMessage')}</span>
+                        <span>{t("cover.sendMessage")}</span>
                       </>
                     )}
                   </Button>
 
                   <div className="flex items-center text-sm text-gray-600 mt-4">
                     <Info size={16} className="mr-2" />
-                    <span>* {t('cover.requiredFields')}</span>
+                    <span>* {t("cover.requiredFields")}</span>
                   </div>
                 </form>
               </div>
@@ -447,7 +463,7 @@ const ContactPage: React.FC = () => {
               {/* Social Media */}
               <div className="bg-white rounded-2xl p-6 shadow-lg">
                 <h3 className="font-semibold text-lg text-[#212121] mb-4">
-                {t('cover.followUs')}
+                  {t("cover.followUs")}
                 </h3>
                 <div className="grid grid-cols-3 gap-3">
                   {socialLinks.map((social, index) => (
@@ -471,14 +487,16 @@ const ContactPage: React.FC = () => {
 
               {/* Quick Actions */}
               <div className="bg-gradient-to-br from-[#14A800] to-[#128700] rounded-2xl p-6 text-white">
-                <h3 className="font-semibold text-lg mb-4">{t('cover.quickActions')}</h3>
+                <h3 className="font-semibold text-lg mb-4">
+                  {t("cover.quickActions")}
+                </h3>
                 <div className="space-y-3">
                   <button
                     onClick={() => (window.location.href = "/quote")}
                     className="w-full bg-white/20 hover:bg-white/30 p-3 rounded-xl transition-all duration-300 flex items-center space-x-3"
                   >
                     <ChatCircle size={20} />
-                    <span>{t('cover.quote')}</span>
+                    <span>{t("cover.quote")}</span>
                     <ArrowRight size={16} className="ml-auto" />
                   </button>
                   <button
@@ -486,7 +504,7 @@ const ContactPage: React.FC = () => {
                     className="w-full bg-white/20 hover:bg-white/30 p-3 rounded-xl transition-all duration-300 flex items-center space-x-3"
                   >
                     <Buildings size={20} />
-                    <span>{t('cover.showDiscover')}</span>
+                    <span>{t("cover.showDiscover")}</span>
                     <ArrowRight size={16} className="ml-auto" />
                   </button>
                   <a
@@ -508,14 +526,13 @@ const ContactPage: React.FC = () => {
 
       {/* Map Section */}
       <section className="py-16 bg-gradient-to-br from-gray-100 to-gray-200">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#212121] mb-4">
-             {t('contact.mapSection.title')}
+              {t("contact.mapSection.title")}
             </h2>
             <p className="text-xl text-gray-700">
-                         {t('contact.mapSection.description')}
-
+              {t("contact.mapSection.description")}
             </p>
           </div>
 
@@ -523,7 +540,7 @@ const ContactPage: React.FC = () => {
             <div className="lg:flex">
               <div className="lg:w-1/3 p-8 lg:p-12 bg-gradient-to-br from-[#14A800] to-[#128700] text-white">
                 <h3 className="text-2xl font-bold mb-6">
-                         {t('cover.practicalInformation')}
+                  {t("cover.practicalInformation")}
                 </h3>
 
                 <div className="space-y-6">
@@ -531,7 +548,7 @@ const ContactPage: React.FC = () => {
                     <MapPin size={24} className="mr-4 mt-1 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold text-lg mb-1">
-                         {t('cover.fullAddress')}
+                        {t("cover.fullAddress")}
                       </h4>
                       <p className="opacity-90">
                         Djidjolé, derrière le CMS
@@ -545,8 +562,7 @@ const ContactPage: React.FC = () => {
                     <Clock size={24} className="mr-4 mt-1 flex-shrink-0" />
                     <div>
                       <h4 className="font-semibold text-lg mb-1">
-                         {t('cover.officeHours')}
-                       
+                        {t("cover.officeHours")}
                       </h4>
                       <p className="opacity-90">
                         Lundi - Samedi: 7h00 - 18h00
@@ -577,7 +593,8 @@ const ContactPage: React.FC = () => {
 
                 <div className="mt-8 pt-6 border-t border-white/20">
                   <p className="text-sm opacity-90">
-                    <strong>Transport :</strong>{t('cover.transport')}
+                    <strong>Transport :</strong>
+                    {t("cover.transport")}
                   </p>
                 </div>
               </div>
@@ -614,39 +631,36 @@ const ContactPage: React.FC = () => {
 
       {/* FAQ or Additional Info */}
       <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
+        <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-[#212121] mb-8">
-            {t('contact.additional.title')}
+            {t("contact.additional.title")}
           </h2>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6">
               <Phone size={40} className="text-blue-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-[#212121] mb-3">
-            {t('contact.additional.emergencies.title')}
-
+                {t("contact.additional.emergencies.title")}
               </h3>
               <p className="text-gray-700 mb-4">
-                         {t('contact.additional.emergencies.description')}
-
+                {t("contact.additional.emergencies.description")}
               </p>
               <a
                 href="tel:+22890453153"
                 className="bg-blue-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-blue-700 transition-all duration-300 inline-flex items-center space-x-2"
               >
                 <Phone size={18} />
-                <span>{t('cover.callNow')}</span>
+                <span>{t("cover.callNow")}</span>
               </a>
             </div>
 
             <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6">
               <WhatsappLogo size={40} className="text-green-600 mx-auto mb-4" />
               <h3 className="text-xl font-bold text-[#212121] mb-3">
-                         {t('contact.additional.liveChat.title')}
-
+                {t("contact.additional.liveChat.title")}
               </h3>
               <p className="text-gray-700 mb-4">
-                         {t('contact.additional.liveChat.description')}
+                {t("contact.additional.liveChat.description")}
               </p>
               <a
                 href="https://wa.me/22890453153"
@@ -655,31 +669,28 @@ const ContactPage: React.FC = () => {
                 className="bg-green-600 text-white px-6 py-3 rounded-full font-semibold hover:bg-green-700 transition-all duration-300 inline-flex items-center space-x-2"
               >
                 <WhatsappLogo size={18} />
-                <span>{t('cover.openWhatsapp')}</span>
+                <span>{t("cover.openWhatsapp")}</span>
               </a>
             </div>
           </div>
 
           <div className="bg-gradient-to-r from-[#14A800] to-[#128700] rounded-3xl p-8 text-white">
-            <h3 className="text-2xl font-bold mb-4">
-             {t('contact.title')}
-
-            </h3>
+            <h3 className="text-2xl font-bold mb-4">{t("contact.title")}</h3>
             <p className="text-lg opacity-90 mb-6">
-             {t('contact.description')}
+              {t("contact.description")}
             </p>
             <div className="flex items-center justify-center space-x-8 text-sm">
               <div className="flex items-center space-x-2">
                 <CheckCircle size={20} />
-                <span>{t('cover.responseWithin24Hours')}</span>
+                <span>{t("cover.responseWithin24Hours")}</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle size={20} />
-                <span>{t('cover.freeQuote')}</span>
+                <span>{t("cover.freeQuote")}</span>
               </div>
               <div className="flex items-center space-x-2">
                 <CheckCircle size={20} />
-                <span>{t('cover.personalizedAdvice')}</span>
+                <span>{t("cover.personalizedAdvice")}</span>
               </div>
             </div>
           </div>

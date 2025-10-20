@@ -202,7 +202,7 @@ const historyStats = t('about.history.stats',{returnObjects:true}) as  StatsType
         id="histoire"
         className="py-16 bg-gradient-to-br from-blue-50 to-indigo-50"
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container px-4 mx-auto ">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-[#212121] mb-4">
              {t('cover.ourHistory')}
@@ -295,7 +295,7 @@ const historyStats = t('about.history.stats',{returnObjects:true}) as  StatsType
 
       {/* Mission, Vision, Valeurs */}
       <section className="py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-[#212121] mb-4">
              {t('cover.ourVision')}, Vision & {t('cover.values')}
@@ -306,8 +306,8 @@ const historyStats = t('about.history.stats',{returnObjects:true}) as  StatsType
           </div>
 
           {/* Tabs */}
-          <div className="flex justify-center mb-12">
-            <div className="bg-gray-100 rounded-full p-2 flex space-x-2">
+          <div className="flex  justify-center mb-12">
+            <div className="bg-gray-100 rounded-full p-2 flex  gap-2">
               {[
                 {
                   key: "mission",
@@ -322,7 +322,7 @@ const historyStats = t('about.history.stats',{returnObjects:true}) as  StatsType
                   onClick={() =>
                     setActiveTab(tab.key as "mission" | "vision" | "values")
                   }
-                  className={`flex items-center space-x-2 px-6 py-3 rounded-full transition-all duration-300 ${
+                  className={`flex items-center px-2 md:px-3 space-x-2 j py-3 rounded-full transition-all duration-300 ${
                     activeTab === tab.key
                       ? "bg-[#14A800] text-white shadow-lg"
                       : "text-gray-700 hover:bg-gray-200"

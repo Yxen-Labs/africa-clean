@@ -98,7 +98,7 @@ const ProductsPage: React.FC = () => {
 
       {/* Poubelles EcoTrash Section - Alignée à gauche avec effet immersif */}
       <section id="ecotrash" className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Container positionné pour créer l'effet immersif à gauche */}
           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
             {/* Texte à gauche sur desktop, en haut sur mobile */}
@@ -144,7 +144,7 @@ const ProductsPage: React.FC = () => {
 
       {/* Produits d'Entretien Section - Alignée à droite avec effet immersif */}
       <section id="ecoclean" className="py-20 relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Container positionné pour créer l'effet immersif à droite */}
           <div className="flex flex-col-reverse lg:flex-row items-center gap-8 lg:gap-12">
             {/* Animation circulaire */}
@@ -174,7 +174,7 @@ const ProductsPage: React.FC = () => {
 
       {/* Why Choose Our Products Section */}
       <section className="py-16 bg-gradient-to-br from-gray-100 to-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-[#212121] mb-4">
             {t('productPage.whyChoose.title')}
@@ -201,7 +201,7 @@ const ProductsPage: React.FC = () => {
 
       {/* CTA Section */}
       <section className="py-16 bg-[#14A800] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             {t('productPage.cTASection.title')}
           </h2>

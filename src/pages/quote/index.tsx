@@ -22,6 +22,8 @@ import { CustomSelect } from "../../components/forms/custom-select";
 import { useToast } from "../../context/toast-context";
 import { Award, Send } from "iconsax-react";
 import Button from "@/components/actions/button";
+import { useMutation } from "@apollo/client/react";
+import { CREATE_DEVIS } from "@/graphql/mutation";
 
 interface PricingZone {
   id: string;
@@ -80,7 +82,7 @@ const QuotePage: React.FC = () => {
     budget: "",
     urgency: "",
   });
-
+const [createQuote]= useMutation(CREATE_DEVIS)
   // Get concept from URL parameter
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
@@ -220,9 +222,9 @@ const QuotePage: React.FC = () => {
   ];
 
   const urgencyOptions = [
-    { value: "normal", label: "Normal (sous 48h)" },
-    { value: "urgent", label: "Urgent (sous 24h)" },
-    { value: "tres-urgent", label: "Très urgent (même jour)" },
+        { value: "LOW", label: "Normal (sous 48h)" },
+    { value: "MEDIUM", label: "Urgent (sous 24h)" },
+    { value: "HIGH", label: "Très urgent (même jour)" },
   ];
 
   const handleInputChange = (field: keyof QuoteFormData, value: string) => {
@@ -237,9 +239,19 @@ const QuotePage: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
+await createQuote({variables:{
+        firstName: formData.firstName,
+    lastName: formData.lastName,
+    email: formData.email,
+    phone: formData.phone,
+    company: formData.company,
+    serviceType: formData.serviceType,
+    approximateArea: formData.area,
+    frequency: formData.frequency,
+    approximateBudget: formData.budget,
+    projectDetails: formData.description,
+    urgency: formData.urgency
+}})
       success(
         "Demande de devis envoyée !",
         "Nous étudions votre demande et vous recontacterons rapidement.",

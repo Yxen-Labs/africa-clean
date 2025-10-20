@@ -1,7 +1,8 @@
 import React, { useState, type ReactNode } from "react";
 import { Phone, MapPin, EnvelopeSimple, List, X } from "@phosphor-icons/react";
-import { Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import { useTranslation } from "react-i18next";
+import { Global } from "iconsax-react";
 
 interface LayoutProps {
   children?: ReactNode;
@@ -90,7 +91,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     <div className="min-h-screen bg-white">
       {/* Header Navigation */}
       <header className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container mx-auto md:px-4">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <a href="/">
@@ -112,21 +113,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-8">
               {navLinks.map((link) => (
-                <a
+                <NavLink
                   key={link.href}
-                  href={link.href}
-                  className="text-gray-700 hover:text-[#14A800] font-medium transition-colors duration-200 relative group"
+                  to={link.href}
+                  className={({ isActive }) => isActive ? "text-[#14A800]" : "text-gray-700  hover:text-[#14A800] font-medium transition-colors duration-200 relative group"}
                 >
                   {link.label}
                   <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#14A800] transition-all duration-200 group-hover:w-full"></span>
-                </a>
+                </NavLink>
               ))}
-              <button
-                className="bg-[#14A800] hover:bg-[#128700] text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 transform hover:scale-105"
-                onClick={changeLanguage}
-              >
-                {language.toUpperCase()}
-              </button>
+       
                 <button
                 className="bg-[#14A800] hover:bg-[#128700] text-white px-4 py-2 rounded-lg font-medium transition-all duration-200 transform hover:scale-105"
                 onClick={() => (window.location.href = "/quote")}
@@ -136,12 +132,22 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </nav>
 
             {/* Mobile menu button */}
-            <button
+       <div className="flex">
+         <button
+                className="flex gap-1/2 items-center justify-center  hover:bg-[#128700]/10 text-[#128700] px-2 py-2 rounded-lg font-medium transition-all duration-200 transform hover:scale-105"
+                onClick={changeLanguage}
+              >
+                <Global size={20} color="#128700" />
+                {language.toUpperCase()}
+              </button>
+             <button
               className="md:hidden p-2 text-gray-700 hover:text-[#14A800] transition-colors"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? <X size={24} /> : <List size={24} />}
             </button>
+                 
+       </div>
           </div>
 
           {/* Mobile Navigation */}
@@ -158,6 +164,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                     {link.label}
                   </a>
                 ))}
+                
                 <button className="w-full bg-[#14A800] hover:bg-[#128700] text-white px-4 py-2 rounded-lg font-medium transition-all">
                   {t("cover.freeQuote")}
                 </button>
@@ -171,8 +178,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       <main>{children || <Outlet />}</main>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-12">
-        <div className="max-w-6xl mx-auto px-6">
+      <footer className="bg-gray-900 text-white py-12 px-4">
+        <div className="container mx-auto md:px-4">
           <div className="grid md:grid-cols-4 gap-8">
             {/* Logo et description */}
             <div>

@@ -278,7 +278,7 @@ const ServicesPage: React.FC = () => {
 
       {/* Navigation Sticky */}
       <nav className="sticky top-0 bg-white shadow-md z-40 border-b">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container mx-auto px-4">
           <div className="flex overflow-x-auto space-x-8 py-4">
             {concepts.map((concept) => (
               <button
@@ -318,7 +318,7 @@ const ServicesPage: React.FC = () => {
 
       {/* Concepts Section */}
       <section id="concepts" data-section="concepts" className="py-16">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-[#212121] mb-4">
               Nos 6 Concepts
@@ -477,7 +477,7 @@ const ServicesPage: React.FC = () => {
         data-section="formations"
         className="py-16 bg-gradient-to-br from-purple-50 to-indigo-50 scroll-mt-32"
       >
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container mx-auto px-4">
           <div className="text-center mb-16">
             <div className="flex items-center justify-center mb-6">
               <GraduationCap size={40} className="text-purple-600 mr-4" />
@@ -558,7 +558,7 @@ const ServicesPage: React.FC = () => {
 
       {/* Final CTA */}
       <section className="py-16 bg-[#14A800] text-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
+        <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             {t("servicePage.formation.cTAService.title")}
           </h2>

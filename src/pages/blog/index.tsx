@@ -638,8 +638,8 @@ const BlogPage: React.FC = () => {
 
       {/* Search and Filters */}
       <section className="py-8 bg-white border-b">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-6 items-center">
+        <div className="container px-4 mx-auto ">
+          <div className="flex flex-col md:flex-row gap-6 md:items-center">
             {/* Search */}
             <div className="flex-1 max-w-md">
               <SearchInput
@@ -652,7 +652,7 @@ const BlogPage: React.FC = () => {
             </div>
 
             {/* Tag Filter */}
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-col md:flex-row md:items-center space-x-4">
               <span className="text-sm text-gray-600 whitespace-nowrap">
               {t('cover.filterByTag')}
               </span>
@@ -720,7 +720,7 @@ const BlogPage: React.FC = () => {
 
       {/* Blog Posts Grid */}
       <section className="py-16">
-        <div className="max-w-6xl mx-auto px-6">
+        <div className="container px-4 mx-auto">
           {filteredPosts.length === 0 && !isSearching ? (
             <div className="text-center py-12">
               <MagnifyingGlass
@@ -838,7 +838,7 @@ const BlogPage: React.FC = () => {
 
       {/* CTA Section */}
       <section className="py-16 bg-[#14A800] text-white">
-        <div className="max-w-4xl mx-auto px-6 text-center">
+        <div className="container px-4 mx-auto text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
            {t('blog.cTASection.title')}
           </h2>

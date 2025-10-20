@@ -9,8 +9,8 @@ import { useTranslation } from "react-i18next";
 const ContactCTA: React.FC = () => {
   const {t}= useTranslation()
   return (
-    <section className="py-16 bg-gray-900 text-white">
-      <div className="max-w-6xl mx-auto px-6">
+    <section className="py-16 px-4 bg-gray-900 text-white">
+      <div className="container mx-auto md:px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
             {t('contactCTA.title')}
